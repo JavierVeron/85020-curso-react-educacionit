@@ -1,4 +1,15 @@
 .colorAzul {
-  color:blue;
-  font-weight: bold;
+  color:#15163d;
+}
+
+.colorFondoAzul {
+  background-color: #15163d;
+}
+
+.colorVerde {
+  color: #bdeb08;
+}
+
+.colorFondoVerde {
+  background-color: #bdeb08;
 }

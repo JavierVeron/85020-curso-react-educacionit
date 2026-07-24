@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "nombre": "Desarrollo Web con HTML5 y CSS3",
+    "descripcion": "Aprende a estructurar y maquetar sitios web profesionales desde cero utilizando las últimas normas de HTML5 y hojas de estilo CSS3.",
+    "precio": 45000,
+    "precio_promocion": 31500,
+    "duracion": "24 horas",
+    "nivel": "Principiante",
+    "rating": 4.8
+  },
+  {
+    "id": 2,
+    "nombre": "JavaScript desde Cero",
+    "descripcion": "Domina los fundamentos de la programación en el lenguaje estándar de la web: variables, funciones, eventos y manipulación del DOM.",
+    "precio": 52000,
+    "precio_promocion": 36400,
+    "duracion": "30 horas",
+    "nivel": "Principiante",
+    "rating": 4.9
+  },
+  {
+    "id": 3,
+    "nombre": "Maquetación Avanzada y Responsive Design",
+    "descripcion": "Crea interfaces adaptables a cualquier dispositivo utilizando Flexbox, CSS Grid, media queries y frameworks modernos.",
+    "precio": 48000,
+    "precio_promocion": 33600,
+    "duracion": "18 horas",
+    "nivel": "Intermedio",
+    "rating": 4.7
+  },
+  {
+    "id": 4,
+    "nombre": "React JS Developer",
+    "descripcion": "Desarrolla aplicaciones web de una sola página (SPA) interactivas utilizando componentes, hooks, estado global y consumo de APIs REST.",
+    "precio": 65000,
+    "precio_promocion": 45500,
+    "duracion": "36 horas",
+    "nivel": "Intermedio",
+    "rating": 4.9
+  },
+  {
+    "id": 5,
+    "nombre": "TypeScript para Frontend",
+    "descripcion": "Suma tipado estático a tus proyectos de JavaScript para escribir código más seguro, mantenible y escalable en producción.",
+    "precio": 58000,
+    "precio_promocion": 40600,
+    "duracion": "20 horas",
+    "nivel": "Intermedio",
+    "rating": 4.8
+  },
+  {
+    "id": 6,
+    "nombre": "Next.js & Server-Side Rendering",
+    "descripcion": "Construye aplicaciones con React optimizadas para SEO utilizando renderizado del lado del servidor (SSR), Server Components y rutas dinámicas.",
+    "precio": 72000,
+    "precio_promocion": 50400,
+    "duracion": "24 horas",
+    "nivel": "Avanzado",
+    "rating": 4.9
+  }
+]
