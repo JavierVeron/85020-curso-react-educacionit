@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import cursosJSON from "./cursos.json"
 import Certifica from "./Certifica";
+import { CartContext } from "../Clase6/context/CartContext";
 
 const Curso = () => {
+    const {agregarProducto} = useContext(CartContext);
     const [curso, setCurso] = useState({});
     const {id} = useParams();
     
@@ -39,6 +41,9 @@ const Curso = () => {
                 </div>
             </div>
             <Certifica />
+            <p className="text-center mb-5">
+                <button className="btn text-white colorFondoAzul fw-bold" onClick={() => {agregarProducto(id)}}>Agregar al Carrito</button>
+            </p>
         </>
     )
 }
