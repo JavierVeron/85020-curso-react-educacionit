@@ -12,6 +12,9 @@ import WithPosts from "./Clase6/withPosts"
 import ThemeContextProvider from "./Clase6/context/ThemeContext"
 import CartContextProvider from "./Clase6/context/CartContext"
 import Carrito from "./Clase6/Carrito"
+import APIXml from "./Clase7/APIXml"
+import APIFetch from "./Clase7/APIFetch"
+import APIAxios from "./Clase7/APIAxios"
 
 function App() {
   return (
@@ -21,7 +24,7 @@ function App() {
         <Promocion />
         <Header />
         <Routes>
-          <Route path={"/"} element={<Cursos />} />
+          <Route path={"/"} element={<APIAxios />} />
           <Route path={"/cursos"} element={<Cursos />} />
           <Route path={"/curso/:id"} element={<Curso />} />
           <Route path={"/empleos"} element={<Empleos isLoggedIn={false} />} />
