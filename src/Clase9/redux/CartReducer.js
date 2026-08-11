@@ -8,23 +8,37 @@ const initialState = {
 }
 
 const CartReducer = (state = initialState, action) => {
-    switch(action.payload) {
+    let producto, carrito, total, suma;
+
+    switch(action.type) {
         case AGREGAR_PRODUCTO:
-            let producto = state.carrito.find(item => item.id == action.payload);
+            producto = state.carrito.find(item => item.id == action.payload);           
 
             if (producto) {
                 producto.cantidad++;
-                return [...state];
-            } else {
+                carrito = [...state.carrito];
+            } else {                
                 producto = cursosJSON.find(item => item.id == action.payload);
                 producto.cantidad = 1;
-                return [...state, producto];
+                carrito = [...state.carrito, producto];
             }
+
+            total = carrito.reduce((acum, item) => acum += item.cantidad, 0);
+            suma = carrito.reduce((acum, item) => acum += item.precio * item.cantidad, 0);
+            console.log("Se agregó el Producto #" + action.payload);
+
+            return {...state, carrito, total, suma};
         case ELIMINAR_PRODUCTO:
-            const carritoActualizado = state.carrito.filter(item => item.id != action.payload);
-            return [...carritoActualizado];
+            carrito = state.carrito.filter(item => item.id != action.payload);
+            total = carrito.reduce((acum, item) => acum += item.cantidad, 0);
+            suma = carrito.reduce((acum, item) => acum += item.precio * item.cantidad, 0);
+            console.log("Se eliminó el Producto #" + action.payload);
+
+            return {...state, carrito, total, suma};
         case VACIAR_CARRITO:
-            return {...initialState}
+            console.log("Se vació el Carrito!");
+
+            return {...initialState};
         default:
             return state;
     }

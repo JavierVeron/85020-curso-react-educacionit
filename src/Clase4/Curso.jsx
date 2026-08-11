@@ -12,7 +12,7 @@ const Curso = () => {
     const {id} = useParams();
     const dispatch = useDispatch();
 
-    const agregarProducto = (id) => {
+    const agregarProducto = (id) => {        
         dispatch(AGREGAR_PRODUCTO_ACTION(id));
     }
     

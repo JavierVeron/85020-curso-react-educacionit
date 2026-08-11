@@ -18,7 +18,6 @@ import Tareas from "./Clase9/Tareas"
 function App() {
   return (
     <>
-    <CartContextProvider>
       <ThemeContextProvider>
         <Promocion />
         <Header />
@@ -32,8 +31,7 @@ function App() {
           <Route path={"*"} element={<Error404 />} />
         </Routes>
         <Footer />
-        </ThemeContextProvider>
-      </CartContextProvider>
+      </ThemeContextProvider>
     </>
   )
 }

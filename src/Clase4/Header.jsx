@@ -1,13 +1,13 @@
 import { useContext } from "react";
 import { ThemeContext } from "../Clase6/context/ThemeContext";
-import { CartContext } from "../Clase6/context/CartContext";
 import { Link } from "react-router-dom";
 import Logo from "./Logo"
 import NavBar from "./NavBar"
+import { useSelector } from "react-redux";
 
 const Header = () => {
     const {darkMode} = useContext(ThemeContext);
-    const {totalProductos} = useContext(CartContext);
+    const totalProductos = useSelector(state => state.total);
 
     return (
         <div className={`container my-5 py-2 ${darkMode ? "bg-secondary" : ""}`}>
@@ -21,7 +21,7 @@ const Header = () => {
                 <div className="col-md-1 d-flex justify-content-end align-items-center">
                     <Link to={"/carrito"} className="btn btn-light position-relative">
                         <i className="bi bi-cart"></i>
-                        <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{totalProductos()}</span>
+                        <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{totalProductos}</span>
                     </Link>
                 </div>
             </div>

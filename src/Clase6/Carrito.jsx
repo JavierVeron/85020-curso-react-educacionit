@@ -1,11 +1,22 @@
-import { useContext } from "react"
-import { CartContext } from "./context/CartContext"
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { ELIMINAR_PRODUCTO_ACTION, VACIAR_CARRITO_ACTION } from "../Clase9/redux/CartActions";
 
 const Carrito = () => {
-    const {carrito, eliminarProducto, vaciarCarrito, totalProductos, sumaProductos} = useContext(CartContext);
+    const carrito = useSelector(state => state.carrito);
+    const totalProductos = useSelector(state => state.total);
+    const sumaProductos = useSelector(state => state.suma);
+    const dispatch = useDispatch();
 
-    if (totalProductos() == 0) {
+    const eliminarProducto = (id) => {
+        dispatch(ELIMINAR_PRODUCTO_ACTION(id));
+    }
+
+    const vaciarCarrito = () => {
+        dispatch(VACIAR_CARRITO_ACTION);
+    }
+
+    if (totalProductos == 0) {
         return (
             <div className="container my-5">
                 <div className="row">
@@ -56,7 +67,7 @@ const Carrito = () => {
                             }
                             <tr>
                                 <td colSpan={4}><b>Total a Pagar</b></td>
-                                <td><b>${sumaProductos()}</b></td>
+                                <td><b>${sumaProductos}</b></td>
                                 <td>&nbsp;</td>
                             </tr>
                         </tbody>
